@@ -28,21 +28,23 @@ let historico = [];
 let selecionados = new Set();
 let usuarioAtual = null;
 
-function configSupabaseValida() {
-  const urlOk =
-    typeof SUPABASE_URL === "string" &&
-    /^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(SUPABASE_URL.trim());
-  const keyOk =
-    typeof SUPABASE_ANON_KEY === "string" &&
-    SUPABASE_ANON_KEY.trim().length > 20 &&
-    !SUPABASE_ANON_KEY.includes("SUA_CHAVE_ANON");
-  return urlOk && keyOk;
-}
+const sdkOk = Boolean(window.supabase);
+const urlOk =
+  typeof SUPABASE_URL === "string" &&
+  /^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(SUPABASE_URL.trim());
+const keyOk =
+  typeof SUPABASE_ANON_KEY === "string" &&
+  SUPABASE_ANON_KEY.trim().length > 20 &&
+  !SUPABASE_ANON_KEY.includes("SUA_CHAVE_ANON");
 
 const sb =
-  window.supabase && configSupabaseValida()
+  sdkOk && urlOk && keyOk
     ? window.supabase.createClient(SUPABASE_URL.trim(), SUPABASE_ANON_KEY.trim())
     : null;
+
+function mensagemDiagnosticoConfig() {
+  return `Falha: sdk=${sdkOk} url=${urlOk} key=${keyOk}`;
+}
 
 function formatarErroAuth(err) {
   const msg = String(err?.message || err || "");
@@ -254,9 +256,7 @@ btnApagarTudo?.addEventListener("click", async () => {
 authForm?.addEventListener("submit", async (e) => {
   e.preventDefault();
   if (!sb) {
-    if (authMsg) {
-      authMsg.textContent = "Configura SUPABASE_URL e SUPABASE_ANON_KEY válidas no js/app.js.";
-    }
+    if (authMsg) authMsg.textContent = mensagemDiagnosticoConfig();
     return;
   }
 
@@ -266,52 +266,4 @@ authForm?.addEventListener("submit", async (e) => {
     password: authPass?.value || ""
   });
 
-  if (authMsg) authMsg.textContent = error ? formatarErroAuth(error) : "";
-});
-
-btnCadastrar?.addEventListener("click", async () => {
-  if (!sb) {
-    if (authMsg) {
-      authMsg.textContent = "Configura SUPABASE_URL e SUPABASE_ANON_KEY válidas no js/app.js.";
-    }
-    return;
-  }
-
-  if (authMsg) authMsg.textContent = "A criar conta...";
-  const { error } = await sb.auth.signUp({
-    email: (authEmail?.value || "").trim(),
-    password: authPass?.value || ""
-  });
-
-  if (authMsg) {
-    authMsg.textContent = error
-      ? formatarErroAuth(error)
-      : "Conta criada. Se pedir confirmação, verifica o e-mail.";
-  }
-});
-
-btnSair?.addEventListener("click", async () => {
-  if (!sb) return;
-  await sb.auth.signOut();
-});
-
-fecharGaveta();
-carregarHistoricoLocal();
-renderHistorico();
-
-if (!sb) {
-  setAuthVisivel(true);
-  if (authMsg) {
-    authMsg.textContent = "Configura SUPABASE_URL e SUPABASE_ANON_KEY válidas no js/app.js.";
-  }
-} else {
-  sb.auth.onAuthStateChange(async (_event, session) => {
-    usuarioAtual = session?.user || null;
-    if (usuarioAtual) {
-      setAuthVisivel(false);
-      await sincronizarHistoricoNuvem();
-    } else {
-      setAuthVisivel(true);
-    }
-  });
-}
+  if (authMsg) authMsg.textContent = error
