@@ -1,10 +1,5 @@
 const visor = document.getElementById("visor");
 const botoes = document.querySelector(".botoes");
-
-const btnMenu = document.getElementById("btn-menu");
-const btnFecharHist = document.getElementById("btn-fechar-hist");
-const backdropHist = document.getElementById("backdrop-hist");
-const gavetaHist = document.getElementById("gaveta-hist");
 const listaHist = document.getElementById("lista-hist");
 
 const btnMarcarTodos = document.getElementById("btn-marcar-todos");
@@ -12,27 +7,62 @@ const btnApagarMarcados = document.getElementById("btn-apagar-marcados");
 const btnApagarTudo = document.getElementById("btn-apagar-tudo");
 
 const CHAVE_HIST = "calc2_historico_v2";
-let expressao = "";
-let historico = JSON.parse(localStorage.getItem(CHAVE_HIST) || "[]");
+const CHAVE_VISOR = "calc2_visor_v1";
+
+function carregarHistorico() {
+  try {
+    const raw = localStorage.getItem(CHAVE_HIST);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+function salvarHistorico() {
+  try {
+    localStorage.setItem(CHAVE_HIST, JSON.stringify(historico));
+  } catch {
+    // Ignora bloqueio de armazenamento
+  }
+}
+
+function carregarVisor() {
+  try {
+    return localStorage.getItem(CHAVE_VISOR) || "";
+  } catch {
+    return "";
+  }
+}
+
+function salvarVisor() {
+  try {
+    localStorage.setItem(CHAVE_VISOR, expressao);
+  } catch {
+    // Ignora bloqueio de armazenamento
+  }
+}
+
+let historico = carregarHistorico();
+let expressao = carregarVisor();
 let selecionados = new Set();
 
 function atualizar() {
   if (visor) visor.value = expressao || "0";
+  salvarVisor();
 }
 
-function salvarHistorico() {
-  localStorage.setItem(CHAVE_HIST, JSON.stringify(historico));
-}
+function setGavetaAberta(aberto) {
+  const gaveta = document.getElementById("gaveta-hist");
+  const backdrop = document.getElementById("backdrop-hist");
+  if (!gaveta || !backdrop) return;
 
-function abrirGaveta() {
-  gavetaHist?.classList.remove("fechada");
-  backdropHist?.classList.remove("oculto");
-  renderHistorico();
-}
+  gaveta.classList.toggle("fechada", !aberto);
+  gaveta.setAttribute("aria-hidden", String(!aberto));
+  backdrop.classList.toggle("oculto", !aberto);
+  backdrop.setAttribute("aria-hidden", String(!aberto));
 
-function fecharGaveta() {
-  gavetaHist?.classList.add("fechada");
-  backdropHist?.classList.add("oculto");
+  if (aberto) renderHistorico();
 }
 
 function escapeHtml(str) {
@@ -142,12 +172,23 @@ function executarCalculo() {
   } catch {
     if (visor) visor.value = "Erro";
     expressao = "";
+    salvarVisor();
   }
 }
 
-btnMenu?.addEventListener("click", abrirGaveta);
-btnFecharHist?.addEventListener("click", fecharGaveta);
-backdropHist?.addEventListener("click", fecharGaveta);
+document.addEventListener("click", (e) => {
+  if (e.target.closest("#btn-menu")) {
+    e.preventDefault();
+    const estaFechada = document.getElementById("gaveta-hist")?.classList.contains("fechada");
+    setGavetaAberta(Boolean(estaFechada));
+    return;
+  }
+
+  if (e.target.closest("#btn-fechar-hist") || e.target.id === "backdrop-hist") {
+    e.preventDefault();
+    setGavetaAberta(false);
+  }
+});
 
 btnMarcarTodos?.addEventListener("click", () => {
   if (!historico.length) return;
@@ -196,7 +237,7 @@ listaHist?.addEventListener("click", (e) => {
   if (btn.dataset.acao === "retornar") {
     expressao = item.expr;
     atualizar();
-    fecharGaveta();
+    setGavetaAberta(false);
   } else if (btn.dataset.acao === "excluir") {
     historico = historico.filter((h) => h.id !== id);
     selecionados.delete(id);
@@ -226,8 +267,9 @@ if (botoes) {
 }
 
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && !gavetaHist?.classList.contains("fechada")) {
-    fecharGaveta();
+  const gaveta = document.getElementById("gaveta-hist");
+  if (e.key === "Escape" && gaveta && !gaveta.classList.contains("fechada")) {
+    setGavetaAberta(false);
     return;
   }
   if ((e.key >= "0" && e.key <= "9") || ["+", "-", "*", "/", "(", ")", "."].includes(e.key)) {
@@ -245,4 +287,5 @@ document.addEventListener("keydown", (e) => {
   }
 });
 
+renderHistorico();
 atualizar();
