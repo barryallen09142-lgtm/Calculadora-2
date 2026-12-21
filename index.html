@@ -9,7 +9,8 @@
 </head>
 <body class="notranslate">
   <main class="calc">
-    <div class="barra-topo">
+    <div class="barra-topo"> 
+        <button type="button" id="btn-sair" class="btn-icone" aria-label="Sair">⎋</button>
       <button type="button" id="btn-menu" class="btn-menu" aria-label="Abrir histórico">☰</button>
       <span class="titulo-app">Calculadora</span>
     </div>
@@ -60,7 +61,35 @@
 
     <div id="lista-hist" class="lista-hist"></div>
   </aside>
+  <section id="tela-auth" class="auth-overlay" aria-label="Entrar na calculadora">
+    <div class="auth-card">
+      <h2 id="auth-titulo">Entrar</h2>
+      <p class="auth-sub">Use seu e-mail e senha para sincronizar o histórico.</p>
 
+      <form id="auth-form" class="auth-form">
+        <label class="auth-campo">
+          <span>E-mail</span>
+          <input id="auth-email" type="email" autocomplete="email" required />
+        </label>
+
+        <label class="auth-campo">
+          <span>Senha</span>
+          <input id="auth-pass" type="password" autocomplete="current-password" required />
+        </label>
+
+        <div class="auth-acoes">
+          <button type="submit" id="btn-entrar" class="auth-btn">Entrar</button>
+          <button type="button" id="btn-cadastrar" class="auth-btn-sec">Criar conta</button>
+        </div>
+
+        <p id="auth-msg" class="auth-erro" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/app.js"></script>
+  
   <script src="js/app.js"></script>
 </body>
 </html>
