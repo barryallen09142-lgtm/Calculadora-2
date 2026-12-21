@@ -1,6 +1,6 @@
 // 1. Substitui pelos dados reais do teu projeto Supabase (sem barra "/" no final)
-const SUPABASE_URL = "https://SEU-PROJETO.supabase.co";
-const SUPABASE_ANON_KEY = "SUA_CHAVE_ANON";
+const SUPABASE_URL = "https://lsnslcdbrocwjvgxrekt.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_DR1jwS33xY3JwsDqVtTxXw_87QTi687";
 
 const CHAVE_HIST_LOCAL = "calc2_historico_cache_v1";
 
