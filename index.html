@@ -1,66 +1,66 @@
 <!DOCTYPE html>
-<html lang="pt" translate="no">
+<html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="google" content="notranslate" />
-  <title>Calculadora-2</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Calculadora</title>
   <link rel="stylesheet" href="css/style.css" />
 </head>
-<body class="notranslate">
-  <main class="calc">
-    <div class="barra-topo"> 
-        <button type="button" id="btn-sair" class="btn-icone" aria-label="Sair">⎋</button>
-      <button type="button" id="btn-menu" class="btn-menu" aria-label="Abrir histórico">☰</button>
-      <span class="titulo-app">Calculadora</span>
-    </div>
-
-    <input id="visor" type="text" value="0" readonly aria-label="Visor" />
-
-    <div class="botoes">
-      <button type="button" data-acao="limpar">C</button>
-      <button type="button" data-val="(">(</button>
-      <button type="button" data-val=")">)</button>
-      <button type="button" data-val="/">÷</button>
-
-      <button type="button" data-val="7">7</button>
-      <button type="button" data-val="8">8</button>
-      <button type="button" data-val="9">9</button>
-      <button type="button" data-val="*">×</button>
-
-      <button type="button" data-val="4">4</button>
-      <button type="button" data-val="5">5</button>
-      <button type="button" data-val="6">6</button>
-      <button type="button" data-val="-">−</button>
-
-      <button type="button" data-val="1">1</button>
-      <button type="button" data-val="2">2</button>
-      <button type="button" data-val="3">3</button>
-      <button type="button" data-val="+">+</button>
-
-      <button type="button" data-val="0">0</button>
-      <button type="button" data-val=".">.</button>
-      <button type="button" data-acao="apagar">⌫</button>
-      <button type="button" data-acao="calcular">=</button>
-    </div>
-  </main>
-
+<body>
   <div id="backdrop-hist" class="backdrop oculto" aria-hidden="true"></div>
 
-  <aside id="gaveta-hist" class="gaveta fechada" aria-label="Histórico de cálculos">
+  <aside id="gaveta-hist" class="gaveta-hist fechada" aria-label="Histórico de cálculos" aria-hidden="true">
     <div class="gaveta-topo">
       <h2>Histórico</h2>
       <button type="button" id="btn-fechar-hist" class="btn-icone" aria-label="Fechar histórico">✕</button>
     </div>
 
-    <div class="gaveta-acoes">
-      <button type="button" id="btn-marcar-todos" class="acao-sec">Marcar tudo</button>
-      <button type="button" id="btn-apagar-marcados" class="acao-perigo">Apagar marcados</button>
-      <button type="button" id="btn-apagar-tudo" class="acao-perigo-forte">Apagar tudo</button>
+    <div class="hist-acoes">
+      <button type="button" id="btn-marcar-todos">Marcar todos</button>
+      <button type="button" id="btn-apagar-marcados">Apagar marcados</button>
+      <button type="button" id="btn-apagar-tudo">Apagar tudo</button>
     </div>
 
     <div id="lista-hist" class="lista-hist"></div>
   </aside>
+
+  <main class="calc">
+    <div class="barra-topo">
+      <button type="button" id="btn-menu" class="btn-menu" aria-label="Abrir histórico">☰</button>
+      <span class="titulo-app">Calculadora</span>
+      <button type="button" id="btn-sair" class="btn-icone" aria-label="Sair">⎋</button>
+    </div>
+
+    <input id="visor" type="text" value="0" readonly aria-label="Visor" />
+
+    <div class="botoes">
+      <button type="button" class="btn-clear" data-acao="limpar">C</button>
+      <button type="button" class="btn-op" data-val="(">(</button>
+      <button type="button" class="btn-op" data-val=")">)</button>
+      <button type="button" class="btn-op" data-acao="apagar">⌫</button>
+
+      <button type="button" data-val="7">7</button>
+      <button type="button" data-val="8">8</button>
+      <button type="button" data-val="9">9</button>
+      <button type="button" class="btn-op" data-val="/">÷</button>
+
+      <button type="button" data-val="4">4</button>
+      <button type="button" data-val="5">5</button>
+      <button type="button" data-val="6">6</button>
+      <button type="button" class="btn-op" data-val="*">×</button>
+
+      <button type="button" data-val="1">1</button>
+      <button type="button" data-val="2">2</button>
+      <button type="button" data-val="3">3</button>
+      <button type="button" class="btn-op" data-val="-">−</button>
+
+      <button type="button" data-val="0">0</button>
+      <button type="button" data-val=".">.</button>
+      <button type="button" class="btn-eq" data-acao="calcular">=</button>
+      <button type="button" class="btn-op" data-val="+">+</button>
+    </div>
+  </main>
+
   <section id="tela-auth" class="auth-overlay" aria-label="Entrar na calculadora">
     <div class="auth-card">
       <h2 id="auth-titulo">Entrar</h2>
