@@ -9,12 +9,10 @@
 </head>
 <body class="notranslate">
   <main class="calc">
-    <div class="topo-calc">
-      <button type="button" id="btn-historico" class="btn-hist">Histórico</button>
-      <button type="button" id="btn-limpar-hist" class="btn-hist btn-hist-limpar">Limpar hist.</button>
+    <div class="barra-topo">
+      <button type="button" id="btn-menu" class="btn-menu" aria-label="Abrir histórico">☰</button>
+      <span class="titulo-app">Calculadora</span>
     </div>
-
-    <div id="historico" class="historico oculto" aria-label="Histórico de contas"></div>
 
     <input id="visor" type="text" value="0" readonly aria-label="Visor" />
 
@@ -45,6 +43,23 @@
       <button type="button" data-acao="calcular">=</button>
     </div>
   </main>
+
+  <div id="backdrop-hist" class="backdrop oculto" aria-hidden="true"></div>
+
+  <aside id="gaveta-hist" class="gaveta fechada" aria-label="Histórico de cálculos">
+    <div class="gaveta-topo">
+      <h2>Histórico</h2>
+      <button type="button" id="btn-fechar-hist" class="btn-icone" aria-label="Fechar histórico">✕</button>
+    </div>
+
+    <div class="gaveta-acoes">
+      <button type="button" id="btn-marcar-todos" class="acao-sec">Marcar tudo</button>
+      <button type="button" id="btn-apagar-marcados" class="acao-perigo">Apagar marcados</button>
+      <button type="button" id="btn-apagar-tudo" class="acao-perigo-forte">Apagar tudo</button>
+    </div>
+
+    <div id="lista-hist" class="lista-hist"></div>
+  </aside>
 
   <script src="js/app.js"></script>
 </body>
