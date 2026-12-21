@@ -1,14 +1,23 @@
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="pt" translate="no">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Calculadora</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="google" content="notranslate" />
+  <title>Calculadora-2</title>
   <link rel="stylesheet" href="css/style.css" />
 </head>
-<body>
+<body class="notranslate">
   <main class="calc">
+    <div class="topo-calc">
+      <button type="button" id="btn-historico" class="btn-hist">Histórico</button>
+      <button type="button" id="btn-limpar-hist" class="btn-hist btn-hist-limpar">Limpar hist.</button>
+    </div>
+
+    <div id="historico" class="historico oculto" aria-label="Histórico de contas"></div>
+
     <input id="visor" type="text" value="0" readonly aria-label="Visor" />
+
     <div class="botoes">
       <button type="button" data-acao="limpar">C</button>
       <button type="button" data-val="(">(</button>
@@ -36,7 +45,7 @@
       <button type="button" data-acao="calcular">=</button>
     </div>
   </main>
+
   <script src="js/app.js"></script>
 </body>
 </html>
-
