@@ -317,3 +317,25 @@ body {
     border: 1px solid var(--border);
   }
 }
+.gaveta-hist {
+  z-index: 90;
+}
+
+.backdrop {
+  z-index: 80;
+}
+
+.auth-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(11, 15, 23, 0.96);
+}
+
+.auth-overlay.oculto {
+  display: none;
+}
+
