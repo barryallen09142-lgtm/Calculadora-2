@@ -125,7 +125,7 @@ button[data-acao="calcular"] {
 }
 
 /* Em telas largas (tablet/desktop), mantém formato de app em vez de esticar demais */
-@media (min-width: 700px) {
+@grande (min-width: 700px) {
   body {
     display: grid;
     place-items: center;
