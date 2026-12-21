@@ -1,17 +1,33 @@
 const visor = document.getElementById("visor");
+const previa = document.getElementById("expressao-previa");
+const historicoEl = document.getElementById("historico");
+const btnHistorico = document.getElementById("btn-historico");
+const botoes = document.querySelector(".botoes");
+
 let expressao = "";
+let historico = JSON.parse(localStorage.getItem("calc_historico") || "[]");
 
 function atualizar() {
-  visor.value = expressao || "0";
+  if (visor) visor.value = expressao || "0";
+}
+
+function renderHistorico() {
+  if (!historicoEl) return;
+  historicoEl.innerHTML = historico.length
+    ? historico.map((item) => `<div>${item}</div>`).join("")
+    : "<div>Sem contas recentes</div>";
 }
 
 function avaliar(expr) {
-  const limpa = expr.replace(/\s+/g, "");
+  const limpa = expr.replace(/\s+/g, "").replace(/,/g, ".");
+  if (!limpa) return "";
   if (!/^[0-9+\-*/().]+$/.test(limpa)) throw new Error("Inválido");
+
   const tokens = limpa.match(/\d+(?:\.\d+)?|[()+\-*/]/g);
-  if (!tokens) return "";
+  if (!tokens) throw new Error("Tokens");
 
   let i = 0;
+
   function parseExpr() {
     let valor = parseTermo();
     while (i < tokens.length && (tokens[i] === "+" || tokens[i] === "-")) {
@@ -21,6 +37,7 @@ function avaliar(expr) {
     }
     return valor;
   }
+
   function parseTermo() {
     let valor = parseFator();
     while (i < tokens.length && (tokens[i] === "*" || tokens[i] === "/")) {
@@ -31,6 +48,7 @@ function avaliar(expr) {
     }
     return valor;
   }
+
   function parseFator() {
     const t = tokens[i++];
     if (t === "-") return -parseFator();
@@ -50,26 +68,43 @@ function avaliar(expr) {
   return String(resultado);
 }
 
-document.querySelector(".botoes").addEventListener("click", (e) => {
-  const btn = e.target.closest("button");
-  if (!btn) return;
+if (btnHistorico && historicoEl) {
+  btnHistorico.addEventListener("click", () => {
+    historicoEl.classList.toggle("oculto");
+    renderHistorico();
+  });
+}
 
-  const acao = btn.dataset.acao;
-  if (acao === "limpar") {
-    expressao = "";
-  } else if (acao === "apagar") {
-    expressao = expressao.slice(0, -1);
-  } else if (acao === "calcular") {
-    try {
-      expressao = avaliar(expressao);
-    } catch {
-      visor.value = "Erro";
+if (botoes) {
+  botoes.addEventListener("click", (e) => {
+    const btn = e.target.closest("button");
+    if (!btn) return;
+
+    const acao = btn.dataset.acao;
+    if (acao === "limpar") {
       expressao = "";
-      return;
+      if (previa) previa.textContent = "";
+    } else if (acao === "apagar") {
+      expressao = expressao.slice(0, -1);
+    } else if (acao === "calcular") {
+      try {
+        const resultado = avaliar(expressao);
+        if (!resultado) return;
+        historico.unshift(`${expressao} = ${resultado}`);
+        historico = historico.slice(0, 10);
+        localStorage.setItem("calc_historico", JSON.stringify(historico));
+        if (previa) previa.textContent = expressao;
+        expressao = resultado;
+      } catch {
+        if (visor) visor.value = "Erro";
+        expressao = "";
+        return;
+      }
+    } else {
+      expressao += btn.dataset.val || "";
     }
-  } else {
-    expressao += btn.dataset.val;
-  }
-  atualizar();
-});
+    atualizar();
+  });
+}
 
+atualizar();
