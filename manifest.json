@@ -1,19 +1,12 @@
-
 {
-  "name": "Calculadora",
-  "short_name": "Calculadora",
-  "start_url": "./index.html?v=17",
-  "scope": "./",
-  "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#080d14",
+  "background_color": "#ffffff",
+  "dir": "ltr",
+  "display": "fullscreen",
+  "name": "barryallen09142-lgtm.github",
+  "orientation": "any",
+  "scope": "/",
+  "short_name": "barryallen09142-lgtm.github",
+  "start_url": "/https://barryallen09142-lgtm.github.io/Calculadora-2",
   "theme_color": "#080d14",
-  "icons": [
-    {
-      "src": "https://cdn-icons-png.flaticon.com/512/2344/2344132.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
-    }
-  ]
+  "lang": "pt"
 }
