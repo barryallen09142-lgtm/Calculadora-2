@@ -1,12 +1,19 @@
 {
-  "background_color": "#ffffff",
-  "dir": "ltr",
-  "display": "fullscreen",
-  "name": "barryallen09142-lgtm.github",
-  "orientation": "any",
-  "scope": "/",
-  "short_name": "barryallen09142-lgtm.github",
-  "start_url": "/https://barryallen09142-lgtm.github.io/Calculadora-2",
+  "name": "Calculadora",
+  "short_name": "Calculadora",
+  "description": "Calculadora PWA com histórico local e prévia de resultado.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#080d14",
   "theme_color": "#080d14",
-  "lang": "pt"
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/2344/2344132.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
 }
