@@ -10,19 +10,11 @@ const btnFecharHist = document.getElementById("btn-fechar-hist");
 const btnMarcarTodos = document.getElementById("btn-marcar-todos");
 const btnApagarMarcados = document.getElementById("btn-apagar-marcados");
 const btnApagarTudo = document.getElementById("btn-apagar-tudo");
-
-const telaAuth = document.getElementById("tela-auth");
 const btnSair = document.getElementById("btn-sair");
 
 let expressao = "";
 let historico = [];
 let selecionados = new Set();
-
-function ocultarTelaAuth() {
-  telaAuth?.classList.add("oculto");
-  telaAuth?.setAttribute("aria-hidden", "true");
-  if (telaAuth) telaAuth.style.display = "none";
-}
 
 function abrirGaveta() {
   gavetaHist?.classList.remove("fechada");
@@ -178,11 +170,10 @@ btnApagarTudo?.addEventListener("click", () => {
 
 btnSair?.addEventListener("click", () => {
   fecharGaveta();
-  if (visor) visor.value = "0";
   expressao = "";
+  if (visor) visor.value = "0";
 });
 
-ocultarTelaAuth();
 fecharGaveta();
 carregarHistoricoLocal();
 renderHistorico();
