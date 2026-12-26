@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Calculadora</title>
-  <link rel="stylesheet" href="css/style.css?v=16" />
+  <link rel="stylesheet" href="css/style.css?v=17" />
 </head>
 <body>
   <div id="backdrop-hist" class="backdrop oculto" aria-hidden="true"></div>
@@ -31,7 +31,10 @@
       <button type="button" id="btn-sair" class="btn-icone" aria-label="Limpar visor">⎋</button>
     </div>
 
-    <input id="visor" type="text" value="0" readonly aria-label="Visor" />
+    <div class="visor-box" aria-live="polite">
+      <input id="visor" type="text" value="0" readonly aria-label="Expressão" />
+      <div id="previa-resultado" class="previa-resultado" aria-label="Resultado prévio"></div>
+    </div>
 
     <div class="botoes">
       <button type="button" class="btn-clear" data-acao="limpar">C</button>
@@ -61,6 +64,6 @@
     </div>
   </main>
 
-  <script src="js/app.js?v=16"></script>
+  <script src="js/app.js?v=17"></script>
 </body>
 </html>
