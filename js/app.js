@@ -1,6 +1,7 @@
 const CHAVE_HIST_LOCAL = "calc2_historico_cache_v1";
 
 const visor = document.getElementById("visor");
+const previaResultado = document.getElementById("previa-resultado");
 const listaHist = document.getElementById("lista-hist");
 const gavetaHist = document.getElementById("gaveta-hist");
 const backdropHist = document.getElementById("backdrop-hist");
@@ -72,13 +73,18 @@ function renderHistorico() {
     texto.innerHTML = `<span>${item.expr}</span><strong>= ${item.res}</strong>`;
     texto.addEventListener("click", () => {
       expressao = String(item.res);
-      if (visor) visor.value = expressao;
+      if (visor) visor.value = formatarExpressaoVisor(expressao);
+      atualizarPrevia();
       fecharGaveta();
     });
 
     linha.append(check, texto);
     listaHist.appendChild(linha);
   });
+}
+
+function formatarExpressaoVisor(expr) {
+  return expr.replace(/\//g, "÷").replace(/\*/g, "×");
 }
 
 function avaliarExpressao(expr) {
@@ -91,6 +97,25 @@ function avaliarExpressao(expr) {
     throw new Error("Resultado inválido");
   }
   return String(Number(valor.toFixed(10)));
+}
+
+function atualizarPrevia() {
+  if (!previaResultado) return;
+
+  const temOperador = /[+\-*/]/.test(expressao.slice(1));
+  const terminaEmOperador = /[+\-*/.(]$/.test(expressao);
+
+  if (!expressao || !temOperador || terminaEmOperador) {
+    previaResultado.textContent = "";
+    return;
+  }
+
+  try {
+    const res = avaliarExpressao(expressao);
+    previaResultado.textContent = res !== expressao ? `= ${res}` : "";
+  } catch {
+    previaResultado.textContent = "";
+  }
 }
 
 function registarConta(expr, res) {
@@ -109,12 +134,14 @@ document.querySelectorAll(".botoes button").forEach((btn) => {
     if (acao === "limpar") {
       expressao = "";
       if (visor) visor.value = "0";
+      if (previaResultado) previaResultado.textContent = "";
       return;
     }
 
     if (acao === "apagar") {
       expressao = expressao.slice(0, -1);
-      if (visor) visor.value = expressao || "0";
+      if (visor) visor.value = expressao ? formatarExpressaoVisor(expressao) : "0";
+      atualizarPrevia();
       return;
     }
 
@@ -122,12 +149,14 @@ document.querySelectorAll(".botoes button").forEach((btn) => {
       if (!expressao) return;
       try {
         const res = avaliarExpressao(expressao);
-        const contaFeita = expressao;
+        const contaFeita = formatarExpressaoVisor(expressao);
         expressao = res;
         if (visor) visor.value = res;
+        if (previaResultado) previaResultado.textContent = "";
         registarConta(contaFeita, res);
       } catch {
         if (visor) visor.value = "Erro";
+        if (previaResultado) previaResultado.textContent = "";
         expressao = "";
       }
       return;
@@ -135,7 +164,8 @@ document.querySelectorAll(".botoes button").forEach((btn) => {
 
     if (val) {
       expressao += val;
-      if (visor) visor.value = expressao;
+      if (visor) visor.value = formatarExpressaoVisor(expressao);
+      atualizarPrevia();
     }
   });
 });
@@ -172,6 +202,7 @@ btnSair?.addEventListener("click", () => {
   fecharGaveta();
   expressao = "";
   if (visor) visor.value = "0";
+  if (previaResultado) previaResultado.textContent = "";
 });
 
 fecharGaveta();
