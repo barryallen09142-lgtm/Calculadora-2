@@ -1,4 +1,4 @@
-const CACHE_NAME = "calc-app-v2";
+const CACHE_NAME = "calc-app-v3";
 const ASSETS = [
   "./",
   "./index.html",
@@ -35,4 +35,3 @@ self.addEventListener("fetch", (event) => {
       .catch(() => caches.match(event.request))
   );
 });
-
